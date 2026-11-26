@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Uday Kumar Vadicharla - Data Analyst and MIS in Hyderabad. I build the reporting backbone for e-commerce: pipelines, controls and dashboards behind the numbers a business decides on.">
+<meta name="author" content="Uday Kumar Vadicharla">
+<link rel="canonical" href="https://udaykumar2662.github.io/">
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Uday Kumar Vadicharla - Data Analyst &amp; MIS">
+<meta property="og:description" content="Uday Kumar Vadicharla - Data Analyst and MIS in Hyderabad. I build the reporting backbone for e-commerce: pipelines, controls and dashboards behind the numbers a business decides on.">
+<meta property="og:url" content="https://udaykumar2662.github.io/">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128202;</text></svg>">
+<title>Uday Kumar Vadicharla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+
+<style>
+/* Layout: a spec-sheet ledger — mono label rail at left, content at right, collapsing to one column on phones. */
+:root {
+  --bg: #F3F6F5;
+  --surface: #FFFFFF;
+  --surface-2: #E9EEEC;
+  --fg: #141F1E;
+  --muted: #576B68;
+  --faint: #7D8F8C;
+  --line: #D6DFDC;
+  --line-strong: #B9C7C3;
+  --accent: #0E6E63;
+  --accent-soft: #D8EBE7;
+  --ok: #1C7A4E;
+
+  --display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --prose: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --data: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --rail: 190px;
+  --max: 1040px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1413;
+    --surface: #131E1C;
+    --surface-2: #1A2624;
+    --fg: #E7EEEC;
+    --muted: #97A9A5;
+    --faint: #7B8D89;
+    --line: #233230;
+    --line-strong: #32443F;
+    --accent: #52D8C3;
+    --accent-soft: #15302C;
+    --ok: #4FCB8D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1413;
+  --surface: #131E1C;
+  --surface-2: #1A2624;
+  --fg: #E7EEEC;
+  --muted: #97A9A5;
+  --faint: #7B8D89;
+  --line: #233230;
+  --line-strong: #32443F;
+  --accent: #52D8C3;
+  --accent-soft: #15302C;
+  --ok: #4FCB8D;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--prose);
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- masthead ---------- */
+
+.masthead { padding-block: 56px 36px; border-bottom: 2px solid var(--fg); }
+
+.eyebrow {
+  font-family: var(--data);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 18px;
+}
+
+h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.3rem, 7vw, 3.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  margin: 0 0 10px;
+}
+
+.role {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1rem, 2.6vw, 1.22rem);
+  color: var(--muted);
+  letter-spacing: -0.01em;
+  margin: 0 0 26px;
+}
+
+.contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  align-items: center;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--data);
+  font-size: 12.5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: var(--surface);
+  color: var(--fg);
+  text-decoration: none;
+  min-width: 0;
+}
+.chip span { overflow-wrap: anywhere; }
+a.chip:hover { border-color: var(--accent); color: var(--accent); }
+a.chip:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.copy {
+  font-family: var(--data);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 0;
+  background: var(--surface-2);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 3px 8px;
+  cursor: pointer;
+  flex: none;
+}
+.copy:hover { color: var(--accent); }
+.copy[data-done="1"] { color: var(--ok); }
+
+.locale {
+  font-family: var(--data);
+  font-size: 12.5px;
+  color: var(--faint);
+  padding: 6px 0;
+}
+
+/* ---------- generic section with label rail ---------- */
+
+section { border-bottom: 1px solid var(--line); }
+
+.row {
+  display: grid;
+  grid-template-columns: var(--rail) 1fr;
+  gap: 28px;
+  padding-block: 44px;
+}
+
+.label {
+  font-family: var(--data);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+  padding-top: 5px;
+}
+
+.body { min-width: 0; }
+
+.lede {
+  font-size: clamp(1.08rem, 2.4vw, 1.3rem);
+  line-height: 1.52;
+  max-width: 62ch;
+  margin: 0 0 18px;
+}
+.lede:last-child { margin-bottom: 0; }
+
+p { max-width: 68ch; }
+
+/* ---------- metrics ---------- */
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.metric { background: var(--bg); padding: 20px 18px; min-width: 0; }
+.metric b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 4.4vw, 2.3rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.metric span {
+  display: block;
+  margin-top: 9px;
+  font-family: var(--data);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ---------- pipeline ---------- */
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+/* Five stages across two columns; the last spans the row so none is orphaned. */
+.stage:last-child { grid-column: 1 / -1; }
+.stage {
+  background: var(--surface);
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 16px;
+  padding: 18px;
+  min-width: 0;
+}
+.stage-n {
+  font-family: var(--data);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  border-right: 1px solid var(--line);
+  padding-right: 14px;
+  padding-top: 2px;
+}
+.stage h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.02rem;
+  letter-spacing: -0.012em;
+  margin: 0 0 5px;
+}
+.stage p { margin: 0; font-size: 15px; color: var(--muted); max-width: 64ch; }
+
+/* ---------- experience ---------- */
+
+.job + .job { margin-top: 34px; padding-top: 30px; border-top: 1px dashed var(--line-strong); }
+.job-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 20px;
+  margin-bottom: 4px;
+}
+.job h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.16rem;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.job .when {
+  font-family: var(--data);
+  font-size: 12px;
+  color: var(--faint);
+  white-space: nowrap;
+}
+.job .org {
+  font-family: var(--data);
+  font-size: 12.5px;
+  color: var(--accent);
+  margin: 0 0 14px;
+}
+
+ul.points { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+ul.points li {
+  position: relative;
+  padding-left: 19px;
+  font-size: 15.5px;
+  max-width: 70ch;
+}
+ul.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* ---------- projects ---------- */
+
+.proj + .proj { margin-top: 28px; }
+.proj h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.08rem;
+  letter-spacing: -0.012em;
+  margin: 0 0 4px;
+}
+.proj .tag {
+  font-family: var(--data);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin: 0 0 11px;
+}
+
+/* ---------- principles ---------- */
+
+.rules { display: grid; gap: 20px; }
+.rule { display: grid; gap: 5px; }
+.rule b {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+.rule p { margin: 0; font-size: 15px; color: var(--muted); }
+
+/* ---------- skills ---------- */
+
+.skillset { display: grid; gap: 16px; }
+.skillgrp { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items: baseline; }
+.skillgrp dt {
+  font-family: var(--data);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.skillgrp dd { margin: 0; font-size: 15.5px; }
+.skillgrp dd em { font-style: normal; color: var(--line-strong); padding: 0 3px; }
+
+/* ---------- education ---------- */
+
+.ed { display: grid; gap: 16px; }
+.ed-item { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 18px; }
+.ed-item b { font-family: var(--display); font-weight: 600; font-size: 1rem; }
+.ed-item .sub { display: block; font-size: 14.5px; color: var(--muted); }
+.ed-item .when { font-family: var(--data); font-size: 12px; color: var(--faint); white-space: nowrap; }
+
+/* ---------- close ---------- */
+
+.closing { padding-block: 52px 64px; }
+.closing h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4.4vw, 2.1rem);
+  letter-spacing: -0.025em;
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+.closing p { font-size: 1.05rem; color: var(--muted); margin: 0 0 24px; }
+
+footer {
+  border-top: 1px solid var(--line);
+  padding-block: 20px 36px;
+  font-family: var(--data);
+  font-size: 11.5px;
+  color: var(--faint);
+}
+
+@media (max-width: 800px) {
+  .row { grid-template-columns: 1fr; gap: 14px; padding-block: 34px; }
+  .label { padding-top: 0; }
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+  .skillgrp { grid-template-columns: 1fr; gap: 4px; }
+  .stages { grid-template-columns: 1fr; }
+  .stage:last-child { grid-column: auto; }
+}
+@media (max-width: 420px) {
+  .metrics { grid-template-columns: 1fr; }
+  .stage { grid-template-columns: 1fr; gap: 8px; }
+  .stage-n { border-right: 0; padding-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="masthead wrap">
+  <p class="eyebrow">Data Analyst &middot; MIS &middot; Hyderabad, India</p>
+  <h1>Uday Kumar Vadicharla</h1>
+  <p class="role">I build the reporting backbone for e-commerce — the pipelines, controls and dashboards behind the numbers a business decides on.</p>
+  <div class="contact-bar">
+    <span class="chip"><span id="v-email">udaykumarvadicharla@gmail.com</span><button class="copy" data-target="v-email">Copy</button></span>
+    <span class="chip"><span id="v-phone">+91 85238 97144</span><button class="copy" data-target="v-phone">Copy</button></span>
+    <a class="chip" href="https://www.linkedin.com/in/udaykumarvadicharla"><span>LinkedIn</span></a>
+    <a class="chip" href="https://github.com/Udaykumar2662"><span>GitHub</span></a>
+  </div>
+</header>
+
+<main>
+
+  <section class="wrap">
+    <div class="row">
+      <div class="label">Profile</div>
+      <div class="body">
+        <p class="lede">Eleven years in MIS and analytics, the last two and a half at TMRW House of Brands, where I own the reporting ecosystem behind the Urbano Fashion label across every marketplace it sells on.</p>
+        <p class="lede">I replaced a hand-run Power&nbsp;Query consolidation with a configuration-driven Python estate: twenty-one engines across five stages that ingest fifteen-plus marketplace feeds, resolve them against one SKU and channel master, validate themselves end to end, and publish the dashboards and month-close reports leadership reads. Business rules live in control sheets, not in code — so the people who own a rule can change it without me.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="row">
+      <div class="label">At a glance</div>
+      <div class="body">
+        <div class="metrics">
+          <div class="metric"><b>11+</b><span>years in MIS &amp; analytics</span></div>
+          <div class="metric"><b>21</b><span>automation engines in production</span></div>
+          <div class="metric"><b>15+</b><span>marketplace channels consolidated</span></div>
+          <div class="metric"><b>120+</b><span>automated validation checks</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="row">
+      <div class="label">The ecosystem</div>
+      <div class="body">
+        <p class="lede">Five stages, run in order from a single trigger. Each one publishes a feed the next stage consumes, so a month refreshes end to end without a manual step in the middle.</p>
+        <div class="stages">
+          <article class="stage">
+            <div class="stage-n">01</div>
+            <div>
+              <h3>Sales Automation</h3>
+              <p>Ingests seller-panel dumps and warehouse order feeds from every channel, resolves them through a two-layer SKU map, and publishes daily SKU, channel and achievement-versus-target feeds.</p>
+            </div>
+          </article>
+          <article class="stage">
+            <div class="stage-n">02</div>
+            <div>
+              <h3>Inventory Automation</h3>
+              <p>Reconciles warehouse and marketplace stock into sellable, unsellable and excluded pools, with days-of-cover and ageing at SKU&nbsp;&times;&nbsp;facility grain. Bucket definitions are config, not code.</p>
+            </div>
+          </article>
+          <article class="stage">
+            <div class="stage-n">03</div>
+            <div>
+              <h3>GRN &amp; Open PO Automation</h3>
+              <p>Tracks inward receipts and approved purchase orders against plan, with ageing bands and recall handling fed back into the inventory picture.</p>
+            </div>
+          </article>
+          <article class="stage">
+            <div class="stage-n">04</div>
+            <div>
+              <h3>Consolidation &amp; Dashboards</h3>
+              <p>Stacks every channel into one master, then publishes the interactive dashboard and the rolling metrics dump that the leadership review runs on.</p>
+            </div>
+          </article>
+          <article class="stage">
+            <div class="stage-n">05</div>
+            <div>
+              <h3>Ads Automation</h3>
+              <p>Brings campaign spend, clicks and attributed revenue down to SKU grain, so ROAS and ROI sit beside channel margin instead of in a separate workbook.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="row">
+      <div class="label">Experience</div>
+      <div class="body">
+
+        <article class="job">
+          <div class="job-head">
+            <h3>Data Analyst &mdash; MIS</h3>
+            <span class="when">May 2024 &ndash; Present</span>
+          </div>
+          <p class="org">TMRW House of Brands (Urbano Fashion) &middot; Bengaluru</p>
+          <ul class="points">
+            <li>Own reporting across fifteen-plus marketplace channels — Amazon, Myntra, Flipkart, Nykaa, AJIO, Zepto and the D2C website — spanning sales, inventory, purchase, advertising and consolidated management reporting.</li>
+            <li>Designed and built a Python automation estate of twenty-one engines across five stages, replacing manual Power&nbsp;Query consolidation with a one-click input-to-output chain that refreshes a whole month on one trigger.</li>
+            <li>Moved business logic out of code into control sheets — SKU, channel, bucket and field definitions — so rules change without a release, and an unrecognised value stops the run rather than silently passing through.</li>
+            <li>Engineered an automated month-close with immutable monthly captures, status tracking and a controlled restatement path, letting two months be worked in parallel without contaminating each other.</li>
+            <li>Embedded a validation framework of 120+ automated checks that reconciles every published figure against its source and fails loudly instead of publishing a wrong number.</li>
+            <li>Built interactive dashboards with date, week and channel filters, run-rate trending, achievement against target and marketplace drill-downs, improving reporting speed by 50%.</li>
+            <li>Integrated Meta, Google Ads and Amazon advertising data to track ROAS, ROI, CTR and CPC against channel margin, improving ad performance 10% year on year.</li>
+            <li>Automated recurring reporting and seller-panel downloads with Python, Playwright and VBA, saving 20+ hours a week and removing a recurring class of manual date and mapping errors.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <h3>Senior Sales MIS</h3>
+            <span class="when">Aug 2015 &ndash; Feb 2024</span>
+          </div>
+          <p class="org">Sneha Farms Pvt Ltd &middot; Hyderabad, Telangana</p>
+          <ul class="points">
+            <li>Led a team of six MIS analysts through collection, cleaning, analysis and publication of daily and monthly operational reporting.</li>
+            <li>Processed large sales, stock and logistics datasets with Power&nbsp;Query and advanced Excel, turning them into KPI dashboards for sales, payroll and store performance.</li>
+            <li>Managed stock allocation and replenishment across 40+ retail outlets, keeping availability and inventory accuracy under daily review.</li>
+            <li>Created and controlled purchase orders, material requests and ledger reporting in Focus ERP; handled invoicing and tax entries with GST compliance in Tally.</li>
+            <li>Monitored a 50+ vehicle logistics fleet through GPS and distance records for route efficiency and operational cost tracking.</li>
+            <li>Standardised recurring reports into repeatable templates, cutting preparation time and making month-on-month comparison reliable.</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="row">
+      <div class="label">Selected work</div>
+      <div class="body">
+
+        <article class="proj">
+          <h3>Configuration-driven analytics ecosystem</h3>
+          <p class="tag">Python &middot; pandas &middot; Parquet &middot; Excel automation</p>
+          <ul class="points">
+            <li>Twenty-one engines sharing one house style, one master mapping and one validation standard, so a new channel is an extension rather than a rebuild.</li>
+            <li>Two-layer SKU resolution — portal identifier to master SKU, with a portal-SKU fallback — and a named exception report, so unmatched records surface instead of being hardcoded away.</li>
+            <li>Streaming spreadsheet reader built on the standard library's pull parser: a 290&nbsp;MB sheet that conventional libraries could not finish now extracts in under 90 seconds and caches to a compact columnar file.</li>
+            <li>Pre-flight mapping checker that scans a 455&nbsp;MB daily dump in about 20 seconds and applies each engine's own control rules, cutting 1,736 reported exceptions down to the 176 that were real.</li>
+          </ul>
+        </article>
+
+        <article class="proj">
+          <h3>Seller-panel report downloader</h3>
+          <p class="tag">Playwright &middot; JSON-configured &middot; 44 automated tests</p>
+          <ul class="points">
+            <li>Browser automation across Amazon, Flipkart, Myntra and others, with every navigation step declared in JSON — a panel redesign is a config edit, not a code change.</li>
+            <li>Persistent per-panel sessions, queue-then-download handling, SHA-256 de-duplication, run manifests and a screenshot for every failure.</li>
+            <li>Verified against a local mock seller panel reproducing login walls, date forms and delayed report generation.</li>
+          </ul>
+        </article>
+
+        <article class="proj">
+          <h3>Leadership reporting layer</h3>
+          <p class="tag">Rolling metrics &middot; tie-out checks &middot; HTML dashboards</p>
+          <ul class="points">
+            <li>Rolling-window metrics extract at style&nbsp;&times;&nbsp;date&nbsp;&times;&nbsp;channel, SKU&nbsp;&times;&nbsp;facility and SKU&nbsp;&times;&nbsp;date grain, feeding the leadership review pack directly.</li>
+            <li>Every grid tie-checked against the others before a page is written; a view that cannot reconcile is withheld rather than shipped.</li>
+            <li>Closed the last gap in the inventory join by recovering rows that earlier logic had silently dropped — 142,495 of 142,495 units now accounted for.</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="row">
+      <div class="label">How I work</div>
+      <div class="body">
+        <div class="rules">
+          <div class="rule">
+            <b>One set of values, everywhere.</b>
+            <p>A figure on one grid has to equal the same figure on every other grid. When two views disagree I find the basis one of them is using and adopt it, rather than dropping the column that exposed the gap.</p>
+          </div>
+          <div class="rule">
+            <b>Configuration, not code.</b>
+            <p>Anything business-specific belongs in a control sheet its owner can edit. The engine reads it, and stops on a value it does not recognise instead of guessing.</p>
+          </div>
+          <div class="rule">
+            <b>Reconcile before you publish.</b>
+            <p>Nothing is reported as finished until it ties out against the process it replaced. A discrepancy is a logic fix; it is never a number typed in to make the totals agree.</p>
+          </div>
+          <div class="rule">
+            <b>Make failure loud.</b>
+            <p>A silent zero does more damage than a crash. Unmapped records get their own bucket and a named exception list, so a gap is visible the day it appears rather than the day someone questions a total.</p>
+          </div>
+          <div class="rule">
+            <b>Preview, agree, rebuild once.</b>
+            <p>Layout and reporting changes get shown as a picture and signed off before anything is rebuilt across the estate. It costs an hour and saves a week of rework.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="row">
+      <div class="label">Technical skills</div>
+      <div class="body">
+        <dl class="skillset">
+          <div class="skillgrp">
+            <dt>Business intelligence</dt>
+            <dd>Power BI <em>/</em> DAX <em>/</em> Power Query <em>/</em> Power Pivot <em>/</em> Interactive HTML dashboards <em>/</em> Tableau</dd>
+          </div>
+          <div class="skillgrp">
+            <dt>Programming</dt>
+            <dd>Python (pandas, openpyxl, Playwright) <em>/</em> SQL &amp; MySQL <em>/</em> VBA &amp; macros <em>/</em> Parquet <em>/</em> Batch orchestration</dd>
+          </div>
+          <div class="skillgrp">
+            <dt>Spreadsheets &amp; modelling</dt>
+            <dd>Advanced Excel 365 <em>/</em> Google Sheets <em>/</em> Power Automate <em>/</em> ETL &amp; data modelling</dd>
+          </div>
+          <div class="skillgrp">
+            <dt>Analytics domains</dt>
+            <dd>Marketplace sales <em>/</em> Inventory &amp; replenishment <em>/</em> GRN &amp; purchase <em>/</em> Ads performance <em>/</em> Forecasting &amp; targets <em>/</em> Month-end close</dd>
+          </div>
+          <div class="skillgrp">
+            <dt>Systems</dt>
+            <dd>Uniware WMS <em>/</em> Focus ERP <em>/</em> Tally <em>/</em> Amazon, Flipkart, Myntra, Nykaa, AJIO and Zepto seller panels</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="row">
+      <div class="label">Education</div>
+      <div class="body">
+        <div class="ed">
+          <div class="ed-item">
+            <div>
+              <b>Diploma in Computer Science Engineering</b>
+              <span class="sub">Government Polytechnic, Warangal</span>
+            </div>
+            <span class="when">2011 &ndash; 2014</span>
+          </div>
+          <div class="ed-item">
+            <div>
+              <b>Secondary School Certificate</b>
+              <span class="sub">Geethanjali High School</span>
+            </div>
+            <span class="when">2010 &ndash; 2011</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="row">
+      <div class="label">Certifications</div>
+      <div class="body">
+        <p style="margin:0">Microsoft Excel <em style="font-style:normal;color:var(--line-strong);padding:0 4px">/</em> Microsoft Power BI <em style="font-style:normal;color:var(--line-strong);padding:0 4px">/</em> Microsoft PowerPoint</p>
+        <p style="margin:14px 0 0;font-family:var(--data);font-size:12.5px;color:var(--faint)">Languages — Telugu (native) &middot; English (proficient) &middot; Hindi (advanced)</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="closing wrap">
+  <h2>Open to data analyst and MIS roles</h2>
+  <p>Happy to talk about reporting automation, marketplace analytics, or how to get one set of numbers everyone agrees on.</p>
+  <div class="contact-bar">
+    <span class="chip"><span id="v-email2">udaykumarvadicharla@gmail.com</span><button class="copy" data-target="v-email2">Copy</button></span>
+    <span class="chip"><span id="v-phone2">+91 85238 97144</span><button class="copy" data-target="v-phone2">Copy</button></span>
+    <a class="chip" href="https://www.linkedin.com/in/udaykumarvadicharla"><span>LinkedIn</span></a>
+    <a class="chip" href="https://github.com/Udaykumar2662"><span>GitHub</span></a>
+  </div>
+</div>
+
+<footer class="wrap">Uday Kumar Vadicharla &middot; Hyderabad, Telangana, India</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var el = document.getElementById(btn.dataset.target);
+    if (!el) return;
+    var text = el.textContent.trim();
+    var done = function () {
+      btn.textContent = 'Copied';
+      btn.dataset.done = '1';
+      setTimeout(function () { btn.textContent = 'Copy'; btn.dataset.done = ''; }, 1800);
+    };
+    var fallback = function () {
+      var r = document.createRange();
+      r.selectNodeContents(el);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      btn.textContent = 'Selected';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+});
+</script>
+</body>
+</html>
