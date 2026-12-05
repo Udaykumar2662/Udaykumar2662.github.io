@@ -1,721 +1,1137 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Uday Kumar Vadicharla - Data Analyst and MIS in Hyderabad. I build the reporting backbone for e-commerce: pipelines, controls and dashboards behind the numbers a business decides on.">
-<meta name="author" content="Uday Kumar Vadicharla">
-<link rel="canonical" href="https://udaykumar2662.github.io/">
-
-<meta property="og:type" content="profile">
-<meta property="og:title" content="Uday Kumar Vadicharla - Data Analyst &amp; MIS">
-<meta property="og:description" content="Uday Kumar Vadicharla - Data Analyst and MIS in Hyderabad. I build the reporting backbone for e-commerce: pipelines, controls and dashboards behind the numbers a business decides on.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uday Kumar Vadicharla — Data Analyst · MIS · BI & Reporting Automation</title>
+<meta name="description" content="Uday Kumar Vadicharla — Data Analyst & MIS with 11+ years in e-commerce and FMCG analytics. I build the reporting backbone for e-commerce: pipelines, controls and dashboards behind the numbers a business decides on.">
+<meta property="og:title" content="Uday Kumar Vadicharla — Data Analyst & MIS">
+<meta property="og:description" content="Pipelines, controls and dashboards behind the numbers a business decides on. 21 automation engines · 15+ marketplace channels · 120+ validation checks.">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://udaykumar2662.github.io/">
-<meta name="twitter:card" content="summary">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128202;</text></svg>">
-<title>Uday Kumar Vadicharla</title>
+<meta name="theme-color" content="#f6f4ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161a'/%3E%3Crect x='14' y='34' width='8' height='16' rx='2' fill='%232dd4bf'/%3E%3Crect x='28' y='24' width='8' height='26' rx='2' fill='%232dd4bf'/%3E%3Crect x='42' y='14' width='8' height='36' rx='2' fill='%23ecebe6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
 <style>
-/* Layout: a spec-sheet ledger — mono label rail at left, content at right, collapsing to one column on phones. */
-:root {
-  --bg: #F3F6F5;
-  --surface: #FFFFFF;
-  --surface-2: #E9EEEC;
-  --fg: #141F1E;
-  --muted: #576B68;
-  --faint: #7D8F8C;
-  --line: #D6DFDC;
-  --line-strong: #B9C7C3;
-  --accent: #0E6E63;
-  --accent-soft: #D8EBE7;
-  --ok: #1C7A4E;
-
-  --display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
-  --prose: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --data: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-
-  --rail: 190px;
-  --max: 1040px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0C1413;
-    --surface: #131E1C;
-    --surface-2: #1A2624;
-    --fg: #E7EEEC;
-    --muted: #97A9A5;
-    --faint: #7B8D89;
-    --line: #233230;
-    --line-strong: #32443F;
-    --accent: #52D8C3;
-    --accent-soft: #15302C;
-    --ok: #4FCB8D;
-    color-scheme: dark;
+  :root {
+    --bg: #f6f4ef;
+    --bg-2: #efece4;
+    --surface: #fffdf8;
+    --ink: #14161a;
+    --ink-2: #2b2f36;
+    --muted: #5d6168;
+    --faint: #8b8f96;
+    --line: #e2ddd2;
+    --line-2: #d4cec1;
+    --accent: #0f766e;
+    --accent-ink: #0b5a54;
+    --accent-soft: rgba(15, 118, 110, .09);
+    --warm: #b45309;
+    --ok: #15803d;
+    --shadow: 0 1px 2px rgba(20,22,26,.04), 0 8px 30px rgba(20,22,26,.06);
+    --shadow-lg: 0 2px 4px rgba(20,22,26,.04), 0 24px 60px rgba(20,22,26,.10);
+    --term-bg: #121418;
+    --term-ink: #d9dbd6;
+    --term-dim: #737a84;
+    --radius: 18px;
+    --maxw: 1160px;
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
   }
-}
-:root[data-theme="dark"] {
-  --bg: #0C1413;
-  --surface: #131E1C;
-  --surface-2: #1A2624;
-  --fg: #E7EEEC;
-  --muted: #97A9A5;
-  --faint: #7B8D89;
-  --line: #233230;
-  --line-strong: #32443F;
-  --accent: #52D8C3;
-  --accent-soft: #15302C;
-  --ok: #4FCB8D;
-  color-scheme: dark;
-}
+  [data-theme="dark"] {
+    --bg: #0c0e11;
+    --bg-2: #111419;
+    --surface: #14171c;
+    --ink: #ecebe6;
+    --ink-2: #d2d2cc;
+    --muted: #9aa0a8;
+    --faint: #6b717a;
+    --line: #22272e;
+    --line-2: #2d333b;
+    --accent: #2dd4bf;
+    --accent-ink: #5eead4;
+    --accent-soft: rgba(45, 212, 191, .09);
+    --warm: #f59e0b;
+    --ok: #4ade80;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 30px rgba(0,0,0,.25);
+    --shadow-lg: 0 2px 4px rgba(0,0,0,.3), 0 24px 60px rgba(0,0,0,.45);
+    --term-bg: #0a0b0d;
+  }
 
-* { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background .35s ease, color .35s ease;
+  }
+  ::selection { background: var(--accent); color: var(--bg); }
+  a { color: inherit; }
+  img, svg { display: block; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+  .mono { font-family: var(--mono); }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 16px; top: 16px; z-index: 100; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 8px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--prose);
-  font-size: 16px;
-  line-height: 1.6;
-  margin: 0;
-  -webkit-font-smoothing: antialiased;
-}
+  /* Subtle grid paper texture */
+  .bg-grid {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    opacity: .35;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+  }
 
-.wrap {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
+  /* ---------- NAV ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s ease;
+  }
+  .nav.scrolled { border-bottom-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 600; letter-spacing: -.01em; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: var(--bg);
+    display: grid; place-items: center; font-family: var(--mono); font-size: 13px; font-weight: 600;
+  }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links a {
+    text-decoration: none; font-size: 14px; color: var(--muted); padding: 8px 12px; border-radius: 999px;
+    transition: color .2s, background .2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--ink); background: var(--bg-2); }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface);
+    color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: transform .2s, border-color .2s;
+  }
+  .icon-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+  .icon-btn svg { width: 17px; height: 17px; }
+  .theme-sun { display: none; }
+  [data-theme="dark"] .theme-sun { display: block; }
+  [data-theme="dark"] .theme-moon { display: none; }
+  .menu-btn { display: none; }
 
-/* ---------- masthead ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px; text-decoration: none; cursor: pointer;
+    font: 500 15px/1 var(--sans); padding: 14px 20px; border-radius: 999px; border: 1px solid transparent;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s, border-color .2s, color .2s;
+    white-space: nowrap;
+  }
+  .btn svg { width: 16px; height: 16px; }
+  .btn-primary { background: var(--ink); color: var(--bg); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .btn-ghost { background: var(--surface); border-color: var(--line-2); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .btn-sm { padding: 10px 15px; font-size: 14px; }
 
-.masthead { padding-block: 56px 36px; border-bottom: 2px solid var(--fg); }
+  /* ---------- HERO ---------- */
+  .hero { padding: 72px 0 40px; }
+  .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: center; }
+  .status {
+    display: inline-flex; align-items: center; gap: 10px; font: 500 13px/1 var(--mono);
+    color: var(--ink-2); padding: 8px 14px 8px 10px; border: 1px solid var(--line-2); border-radius: 999px;
+    background: var(--surface);
+  }
+  .pulse { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); }
+  .pulse::after {
+    content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--ok);
+    opacity: 0; animation: pulse 2.2s ease-out infinite;
+  }
+  @keyframes pulse { 0% { transform: scale(.5); opacity: .8; } 100% { transform: scale(1.6); opacity: 0; } }
+  h1 {
+    font-family: var(--serif); font-weight: 400; letter-spacing: -.02em;
+    font-size: clamp(48px, 7vw, 92px); line-height: .98; margin: 26px 0 0;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-role {
+    margin: 22px 0 0; font: 500 14px/1.6 var(--mono); color: var(--muted); letter-spacing: .02em;
+    display: flex; flex-wrap: wrap; gap: 6px 14px;
+  }
+  .hero-role span { display: inline-flex; align-items: center; gap: 14px; }
+  .hero-role span + span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--faint); }
+  .lede { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: var(--ink-2); max-width: 36ch; margin: 26px 0 0; }
+  .lede strong { font-weight: 600; color: var(--ink); background: linear-gradient(transparent 62%, var(--accent-soft) 62%); }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 30px; font-size: 14px; color: var(--muted); }
+  .hero-meta a { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: color .2s; }
+  .hero-meta a:hover { color: var(--ink); }
+  .hero-meta svg { width: 16px; height: 16px; }
 
-.eyebrow {
-  font-family: var(--data);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin: 0 0 18px;
-}
+  /* Terminal run-log card */
+  .term {
+    background: var(--term-bg); color: var(--term-ink); border-radius: 20px; box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(255,255,255,.06); overflow: hidden; font: 13px/1.85 var(--mono);
+    transform: perspective(1400px) rotateY(-4deg) rotateX(2deg);
+    transition: transform .6s ease;
+  }
+  .term:hover { transform: perspective(1400px) rotateY(0) rotateX(0); }
+  .term-bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.07); }
+  .term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3f47; }
+  .term-bar i:nth-child(1) { background: #ef6a5e; } .term-bar i:nth-child(2) { background: #f5bf4f; } .term-bar i:nth-child(3) { background: #61c454; }
+  .term-bar b { margin-left: 10px; font-weight: 500; color: var(--term-dim); font-size: 12px; }
+  .term-body { padding: 18px 22px 22px; min-height: 352px; }
+  .term-line { display: flex; gap: 10px; white-space: nowrap; opacity: 0; transform: translateY(4px); transition: opacity .35s, transform .35s; }
+  .term-line.on { opacity: 1; transform: none; }
+  .term-line .dots { flex: 1 1 0; min-width: 12px; overflow: hidden; color: #3b4048; }
+  .term-line > span:not(.dots) { flex: none; }
+  .hero-grid > * { min-width: 0; }
+  .term-line .dots::before { content: "................................................................"; }
+  .t-dim { color: var(--term-dim); } .t-acc { color: #5eead4; } .t-ok { color: #86efac; } .t-warm { color: #fbbf24; } .t-w { color: #fff; }
+  .term-foot {
+    margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(255,255,255,.1);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  }
+  .term-foot div { font-size: 11px; color: var(--term-dim); line-height: 1.4; }
+  .term-foot b { display: block; color: #fff; font-size: 18px; font-weight: 600; }
+  .cursor { display: inline-block; width: 8px; height: 15px; background: #5eead4; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
 
-h1 {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(2.3rem, 7vw, 3.9rem);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-  margin: 0 0 10px;
-}
+  /* ---------- KPI STRIP ---------- */
+  .kpis {
+    margin-top: 64px; display: grid; grid-template-columns: repeat(6, 1fr);
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .kpi { padding: 26px 22px 24px; border-right: 1px solid var(--line); position: relative; }
+  .kpi:last-child { border-right: 0; }
+  .kpi-num { font: 600 clamp(30px, 3vw, 40px)/1 var(--mono); letter-spacing: -.04em; color: var(--ink); }
+  .kpi-num sup { font-size: .5em; color: var(--accent); vertical-align: .7em; margin-left: 2px; }
+  .kpi-label { margin-top: 10px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+  .kpi::before { content: ""; position: absolute; left: 22px; top: 0; width: 28px; height: 2px; background: var(--accent); }
 
-.role {
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: clamp(1rem, 2.6vw, 1.22rem);
-  color: var(--muted);
-  letter-spacing: -0.01em;
-  margin: 0 0 26px;
-}
+  /* ---------- SECTIONS ---------- */
+  section.block { padding: 112px 0 0; }
+  .sec-head { display: grid; grid-template-columns: 220px 1fr; gap: 40px; margin-bottom: 48px; align-items: start; }
+  .eyebrow { font: 500 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); display: flex; gap: 10px; padding-top: 14px; }
+  .eyebrow span { color: var(--faint); }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.4vw, 58px); line-height: 1.04; letter-spacing: -.02em; margin: 0; max-width: 18ch; }
+  h2 em { font-style: italic; color: var(--accent); }
+  .sec-intro { color: var(--muted); font-size: 17px; max-width: 60ch; margin: 18px 0 0; }
+  .indent { margin-left: 260px; }
 
-.contact-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 12px;
-  align-items: center;
-}
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; }
+  .about-text p { font-size: 18px; line-height: 1.75; color: var(--ink-2); margin: 0 0 20px; }
+  .about-text p:first-child::first-letter {
+    font-family: var(--serif); font-size: 64px; float: left; line-height: .8; padding: 8px 10px 0 0; color: var(--accent);
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .facts { padding: 8px 24px; }
+  .fact { display: flex; justify-content: space-between; gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  .fact:last-child { border-bottom: 0; }
+  .fact dt { color: var(--muted); }
+  .fact dd { margin: 0; text-align: right; font-weight: 500; }
+  .channels { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .chip {
+    font: 500 13px/1 var(--sans); padding: 9px 13px; border-radius: 999px; border: 1px solid var(--line-2);
+    background: var(--surface); color: var(--ink-2); transition: border-color .2s, color .2s, transform .2s;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+  .chip.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .label-sm { font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--data);
-  font-size: 12.5px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  padding: 6px 12px;
-  background: var(--surface);
-  color: var(--fg);
-  text-decoration: none;
-  min-width: 0;
-}
-.chip span { overflow-wrap: anywhere; }
-a.chip:hover { border-color: var(--accent); color: var(--accent); }
-a.chip:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* Ecosystem pipeline */
+  .pipe {
+    position: relative; padding: 36px; border-radius: 24px; overflow: hidden;
+    background:
+      radial-gradient(800px 300px at 80% -10%, var(--accent-soft), transparent 70%),
+      var(--surface);
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .pipe-grid { display: grid; grid-template-columns: .9fr 1.5fr .9fr .9fr; gap: 0; align-items: stretch; position: relative; }
+  .pipe-col { padding: 0 18px; display: flex; flex-direction: column; gap: 10px; position: relative; }
+  .pipe-col h4 { margin: 0 0 6px; font: 500 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+  .pipe-col + .pipe-col::before {
+    content: ""; position: absolute; left: 0; top: 26px; bottom: 0; width: 1px;
+    background: repeating-linear-gradient(to bottom, var(--line-2) 0 5px, transparent 5px 10px);
+  }
+  .node {
+    position: relative; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg);
+    font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 10px;
+    transition: border-color .25s, transform .25s, box-shadow .25s;
+  }
+  .node:hover { border-color: var(--accent); transform: translateX(3px); box-shadow: var(--shadow); }
+  .node small { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+  .node .n {
+    flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+    font: 600 11.5px/1 var(--mono); background: var(--accent-soft); color: var(--accent);
+  }
+  .node.src .n { background: var(--bg-2); color: var(--muted); }
+  .node.gate { border-color: var(--accent); background: var(--accent-soft); }
+  .node.gate .n { background: var(--accent); color: var(--bg); }
+  .node.out .n { background: var(--ink); color: var(--bg); }
+  .flow { position: absolute; left: 0; right: 0; top: 50%; height: 2px; pointer-events: none; }
+  .pipe-foot {
+    margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 14px 36px; font-size: 14px; color: var(--muted);
+  }
+  .pipe-foot b { color: var(--ink); font-weight: 600; font-family: var(--mono); }
+  .trigger {
+    display: inline-flex; align-items: center; gap: 8px; font: 500 12.5px/1 var(--mono); color: var(--accent);
+    padding: 7px 11px; border-radius: 999px; border: 1px solid var(--accent); margin-bottom: 26px;
+  }
+  .trigger svg { width: 13px; height: 13px; }
+  .packet {
+    position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft); top: 0; left: 0; opacity: 0;
+  }
 
-.copy {
-  font-family: var(--data);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border: 0;
-  background: var(--surface-2);
-  color: var(--muted);
-  border-radius: 999px;
-  padding: 3px 8px;
-  cursor: pointer;
-  flex: none;
-}
-.copy:hover { color: var(--accent); }
-.copy[data-done="1"] { color: var(--ok); }
+  /* Experience */
+  .timeline { position: relative; }
+  .job { display: grid; grid-template-columns: 220px 1fr; gap: 40px; padding: 40px 0; border-top: 1px solid var(--line); }
+  .job:first-child { border-top: 0; padding-top: 0; }
+  .job-when { font: 500 13px/1.6 var(--mono); color: var(--muted); }
+  .job-when .now { display: inline-flex; align-items: center; gap: 7px; color: var(--ok); margin-top: 6px; }
+  .job-when .now i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+  .job h3 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
+  .job .org { margin: 4px 0 0; color: var(--muted); font-size: 15.5px; }
+  .job .org b { color: var(--ink-2); font-weight: 500; }
+  .impact { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 6px; }
+  .impact div {
+    padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line);
+    font-size: 12.5px; color: var(--muted); line-height: 1.3;
+  }
+  .impact b { display: block; font: 600 20px/1.2 var(--mono); color: var(--ink); letter-spacing: -.03em; }
+  .bullets { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; }
+  .bullets li { position: relative; padding-left: 26px; color: var(--ink-2); font-size: 15.5px; }
+  .bullets li::before {
+    content: ""; position: absolute; left: 2px; top: 10px; width: 12px; height: 2px; background: var(--accent); border-radius: 2px;
+  }
+  .bullets b { color: var(--ink); font-weight: 600; }
+  .more-toggle {
+    margin-top: 16px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--accent);
+    font: 500 14px/1 var(--sans); display: inline-flex; align-items: center; gap: 6px;
+  }
+  .more-toggle svg { width: 14px; height: 14px; transition: transform .25s; }
+  .more-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .bullets.extra { display: none; margin-top: 12px; }
+  .bullets.extra.show { display: grid; }
 
-.locale {
-  font-family: var(--data);
-  font-size: 12.5px;
-  color: var(--faint);
-  padding: 6px 0;
-}
+  /* Projects */
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .project {
+    padding: 30px; display: flex; flex-direction: column; position: relative; overflow: hidden;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s;
+  }
+  .project:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--line-2); }
+  .project.feature { grid-column: span 2; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; }
+  .p-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .p-idx { font: 500 12px/1 var(--mono); color: var(--faint); letter-spacing: .1em; }
+  .p-tag { font: 500 11.5px/1 var(--mono); padding: 6px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); letter-spacing: .04em; }
+  .project h3 { margin: 0; font-size: 23px; letter-spacing: -.02em; line-height: 1.25; font-weight: 600; }
+  .project .stack { margin: 8px 0 0; font: 13px/1.5 var(--mono); color: var(--muted); }
+  .project p.desc { color: var(--ink-2); margin: 16px 0 0; font-size: 15.5px; }
+  .project .bullets { margin-top: 18px; }
+  .project .bullets li { font-size: 14.5px; }
+  .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-content: start; }
+  .metric { padding: 20px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+  .metric > b { display: block; font: 600 clamp(22px, 2.2vw, 28px)/1.1 var(--mono); letter-spacing: -.04em; color: var(--ink); white-space: nowrap; }
+  .metric > b .arrow { display: inline; margin: 0; font-size: inherit; color: var(--accent); font-weight: 500; }
+  .metric span b { color: var(--ink); font-weight: 600; }
+  .metric span { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .metric.wide { grid-column: span 2; }
+  .bar { height: 6px; border-radius: 6px; background: var(--line); margin-top: 14px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 6px; transition: width 1.6s cubic-bezier(.2,.8,.2,1); }
+  .p-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 24px; }
+  .p-link {
+    display: inline-flex; align-items: center; gap: 7px; font: 500 13.5px/1 var(--sans); text-decoration: none;
+    color: var(--ink); padding: 9px 13px; border-radius: 999px; border: 1px solid var(--line-2); transition: border-color .2s, background .2s;
+  }
+  .p-link:hover { border-color: var(--ink); background: var(--bg-2); }
+  .p-link svg { width: 14px; height: 14px; }
+  .p-note { font-size: 13px; color: var(--faint); display: inline-flex; align-items: center; gap: 7px; }
+  .p-note svg { width: 14px; height: 14px; }
 
-/* ---------- generic section with label rail ---------- */
+  .repos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+  .repo { padding: 22px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; transition: transform .25s, border-color .25s; }
+  .repo:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .repo-name { font: 600 15px/1.3 var(--mono); display: flex; align-items: center; gap: 8px; word-break: break-word; }
+  .repo-name svg { width: 16px; height: 16px; flex: none; color: var(--muted); }
+  .repo p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.55; flex: 1; }
+  .repo-meta { display: flex; gap: 16px; font-size: 12.5px; color: var(--faint); }
+  .repo-meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .lang-dot { width: 9px; height: 9px; border-radius: 50%; background: #3572A5; }
 
-section { border-bottom: 1px solid var(--line); }
+  /* Principles */
+  .principles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-top: 1px solid var(--ink); }
+  .principle { padding: 26px 22px 10px 0; border-right: 1px solid var(--line); }
+  .principle + .principle { padding-left: 22px; }
+  .principle:last-child { border-right: 0; }
+  .principle .pn { font: 500 12px/1 var(--mono); color: var(--accent); }
+  .principle h4 { font-family: var(--serif); font-weight: 400; font-size: 25px; line-height: 1.12; margin: 14px 0 12px; letter-spacing: -.01em; }
+  .principle p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.6; }
 
-.row {
-  display: grid;
-  grid-template-columns: var(--rail) 1fr;
-  gap: 28px;
-  padding-block: 44px;
-}
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .skill-group { padding: 26px 28px; }
+  .skill-group h4 { margin: 0 0 16px; display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+  .skill-group h4 .ic { width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+  .skill-group h4 .ic svg { width: 17px; height: 17px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .competencies { margin-top: 20px; padding: 26px 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .competencies h5 { margin: 0 0 10px; font: 500 12px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .competencies ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 14px; color: var(--ink-2); }
 
-.label {
-  font-family: var(--data);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--faint);
-  padding-top: 5px;
-}
+  /* Credentials */
+  .creds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .cred { padding: 26px 28px; }
+  .cred .label-sm { display: block; margin-bottom: 18px; }
+  .cred h4 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+  .cred p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; }
+  .cred .yr { font: 500 13px/1 var(--mono); color: var(--faint); margin-top: 10px; display: block; }
+  .cred-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .cred-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 500; }
+  .cred-list li span { font: 400 13px/1 var(--mono); color: var(--muted); }
+  .cred-list .ck { width: 20px; height: 20px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+  .cred-list .ck svg { width: 12px; height: 12px; }
+  .cred-list .l { display: flex; align-items: center; gap: 12px; }
+  .lang-bar { height: 4px; border-radius: 4px; background: var(--line); width: 70px; overflow: hidden; }
+  .lang-bar i { display: block; height: 100%; background: var(--accent); }
 
-.body { min-width: 0; }
+  /* Contact */
+  .contact {
+    margin-top: 120px; padding: 72px 56px; border-radius: 28px; position: relative; overflow: hidden;
+    background: var(--term-bg); color: #ecebe6;
+  }
+  [data-theme="dark"] .contact { background: var(--surface); border: 1px solid var(--line); }
+  .contact::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size: 44px 44px; mask-image: radial-gradient(ellipse at 100% 0%, #000, transparent 65%);
+    -webkit-mask-image: radial-gradient(ellipse at 100% 0%, #000, transparent 65%);
+  }
+  .contact-grid { position: relative; display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: end; }
+  .contact .eyebrow { color: #5eead4; padding: 0; }
+  .contact h2 { color: #fff; max-width: 14ch; margin-top: 18px; }
+  .contact h2 em { color: #5eead4; }
+  .contact p { color: #a3a8af; font-size: 17px; max-width: 46ch; margin: 20px 0 0; }
+  .contact-links { display: grid; gap: 10px; }
+  .c-row {
+    display: flex; align-items: center; gap: 14px; padding: 15px 16px; border-radius: 14px;
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); color: #ecebe6; text-decoration: none;
+    transition: background .2s, border-color .2s, transform .2s;
+  }
+  .c-row:hover { background: rgba(255,255,255,.08); border-color: rgba(94,234,212,.5); transform: translateX(3px); }
+  .c-row .ci { width: 36px; height: 36px; border-radius: 10px; background: rgba(94,234,212,.12); color: #5eead4; display: grid; place-items: center; flex: none; }
+  .c-row .ci svg { width: 17px; height: 17px; }
+  .c-row .ct { flex: 1; min-width: 0; }
+  .c-row .ct small { display: block; font: 500 11px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #737a84; }
+  .c-row .ct span { display: block; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .copy {
+    flex: none; background: transparent; border: 1px solid rgba(255,255,255,.14); color: #a3a8af; border-radius: 8px;
+    font: 500 12px/1 var(--mono); padding: 8px 10px; cursor: pointer; transition: color .2s, border-color .2s;
+  }
+  .copy:hover { color: #fff; border-color: #5eead4; }
+  .copy.done { color: #86efac; border-color: #86efac; }
+  .c-arrow { width: 16px; height: 16px; color: #737a84; flex: none; }
 
-.lede {
-  font-size: clamp(1.08rem, 2.4vw, 1.3rem);
-  line-height: 1.52;
-  max-width: 62ch;
-  margin: 0 0 18px;
-}
-.lede:last-child { margin-bottom: 0; }
+  footer { padding: 40px 0 48px; color: var(--faint); font-size: 13.5px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer a { text-decoration: none; color: var(--muted); }
+  footer a:hover { color: var(--ink); }
 
-p { max-width: 68ch; }
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; } .d4 { transition-delay: .32s; }
 
-/* ---------- metrics ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; z-index: 90;
+    background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 999px; font-size: 14px; font-weight: 500;
+    transition: opacity .3s, transform .3s; pointer-events: none; box-shadow: var(--shadow-lg);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-.metrics {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-}
-.metric { background: var(--bg); padding: 20px 18px; min-width: 0; }
-.metric b {
-  display: block;
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(1.7rem, 4.4vw, 2.3rem);
-  letter-spacing: -0.03em;
-  line-height: 1;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-.metric span {
-  display: block;
-  margin-top: 9px;
-  font-family: var(--data);
-  font-size: 11.5px;
-  line-height: 1.45;
-  color: var(--muted);
-}
-
-/* ---------- pipeline ---------- */
-
-.stages {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-}
-/* Five stages across two columns; the last spans the row so none is orphaned. */
-.stage:last-child { grid-column: 1 / -1; }
-.stage {
-  background: var(--surface);
-  display: grid;
-  grid-template-columns: 46px 1fr;
-  gap: 16px;
-  padding: 18px;
-  min-width: 0;
-}
-.stage-n {
-  font-family: var(--data);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--accent);
-  border-right: 1px solid var(--line);
-  padding-right: 14px;
-  padding-top: 2px;
-}
-.stage h3 {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 1.02rem;
-  letter-spacing: -0.012em;
-  margin: 0 0 5px;
-}
-.stage p { margin: 0; font-size: 15px; color: var(--muted); max-width: 64ch; }
-
-/* ---------- experience ---------- */
-
-.job + .job { margin-top: 34px; padding-top: 30px; border-top: 1px dashed var(--line-strong); }
-.job-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 4px 20px;
-  margin-bottom: 4px;
-}
-.job h3 {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 1.16rem;
-  letter-spacing: -0.015em;
-  margin: 0;
-}
-.job .when {
-  font-family: var(--data);
-  font-size: 12px;
-  color: var(--faint);
-  white-space: nowrap;
-}
-.job .org {
-  font-family: var(--data);
-  font-size: 12.5px;
-  color: var(--accent);
-  margin: 0 0 14px;
-}
-
-ul.points { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
-ul.points li {
-  position: relative;
-  padding-left: 19px;
-  font-size: 15.5px;
-  max-width: 70ch;
-}
-ul.points li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 7px;
-  height: 1px;
-  background: var(--accent);
-}
-
-/* ---------- projects ---------- */
-
-.proj + .proj { margin-top: 28px; }
-.proj h3 {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 1.08rem;
-  letter-spacing: -0.012em;
-  margin: 0 0 4px;
-}
-.proj .tag {
-  font-family: var(--data);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--faint);
-  margin: 0 0 11px;
-}
-
-/* ---------- principles ---------- */
-
-.rules { display: grid; gap: 20px; }
-.rule { display: grid; gap: 5px; }
-.rule b {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 1rem;
-  letter-spacing: -0.01em;
-}
-.rule p { margin: 0; font-size: 15px; color: var(--muted); }
-
-/* ---------- skills ---------- */
-
-.skillset { display: grid; gap: 16px; }
-.skillgrp { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items: baseline; }
-.skillgrp dt {
-  font-family: var(--data);
-  font-size: 11.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--faint);
-}
-.skillgrp dd { margin: 0; font-size: 15.5px; }
-.skillgrp dd em { font-style: normal; color: var(--line-strong); padding: 0 3px; }
-
-/* ---------- education ---------- */
-
-.ed { display: grid; gap: 16px; }
-.ed-item { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 18px; }
-.ed-item b { font-family: var(--display); font-weight: 600; font-size: 1rem; }
-.ed-item .sub { display: block; font-size: 14.5px; color: var(--muted); }
-.ed-item .when { font-family: var(--data); font-size: 12px; color: var(--faint); white-space: nowrap; }
-
-/* ---------- close ---------- */
-
-.closing { padding-block: 52px 64px; }
-.closing h2 {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(1.5rem, 4.4vw, 2.1rem);
-  letter-spacing: -0.025em;
-  margin: 0 0 12px;
-  text-wrap: balance;
-}
-.closing p { font-size: 1.05rem; color: var(--muted); margin: 0 0 24px; }
-
-footer {
-  border-top: 1px solid var(--line);
-  padding-block: 20px 36px;
-  font-family: var(--data);
-  font-size: 11.5px;
-  color: var(--faint);
-}
-
-@media (max-width: 800px) {
-  .row { grid-template-columns: 1fr; gap: 14px; padding-block: 34px; }
-  .label { padding-top: 0; }
-  .metrics { grid-template-columns: repeat(2, 1fr); }
-  .skillgrp { grid-template-columns: 1fr; gap: 4px; }
-  .stages { grid-template-columns: 1fr; }
-  .stage:last-child { grid-column: auto; }
-}
-@media (max-width: 420px) {
-  .metrics { grid-template-columns: 1fr; }
-  .stage { grid-template-columns: 1fr; gap: 8px; }
-  .stage-n { border-right: 0; padding-right: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
-}
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1080px) {
+    .kpis { grid-template-columns: repeat(3, 1fr); }
+    .kpi:nth-child(3) { border-right: 0; }
+    .kpi:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
+    .principles { grid-template-columns: repeat(3, 1fr); }
+    .principle:nth-child(3) { border-right: 0; }
+    .principle:nth-child(4) { padding-left: 0; }
+    .principle { padding-bottom: 26px; }
+    .competencies { grid-template-columns: repeat(2, 1fr); }
+    .pipe-grid { grid-template-columns: 1fr 1fr; row-gap: 30px; }
+    .pipe-col:nth-child(3)::before { display: none; }
+    .pipe-col:nth-child(3) { padding-left: 18px; }
+  }
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex; flex-direction: column; align-items: stretch; position: absolute; top: 68px; left: 0; right: 0;
+      background: var(--bg); border-bottom: 1px solid var(--line); padding: 12px 20px 20px; gap: 2px;
+    }
+    .nav-links.open a { padding: 12px 14px; font-size: 16px; }
+    .menu-btn { display: grid; }
+    .hero { padding-top: 48px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .term { transform: none; }
+    .sec-head, .job { grid-template-columns: 1fr; gap: 14px; }
+    .eyebrow { padding-top: 0; }
+    .indent { margin-left: 0; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .project.feature { grid-column: auto; grid-template-columns: 1fr; }
+    .projects, .skills { grid-template-columns: 1fr; }
+    .repos, .creds { grid-template-columns: 1fr; }
+    section.block { padding-top: 88px; }
+    .contact { padding: 48px 28px; margin-top: 96px; }
+  }
+  @media (max-width: 620px) {
+    .wrap { padding: 0 20px; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .kpi { border-right: 1px solid var(--line) !important; border-bottom: 1px solid var(--line); }
+    .kpi:nth-child(2n) { border-right: 0 !important; }
+    .kpi:nth-last-child(-n+2) { border-bottom: 0; }
+    .principles { grid-template-columns: 1fr; }
+    .principle { border-right: 0; padding-left: 0 !important; border-bottom: 1px solid var(--line); }
+    .competencies { grid-template-columns: 1fr; }
+    .pipe { padding: 24px 18px; }
+    .pipe-grid { grid-template-columns: 1fr; }
+    .pipe-col { padding: 0 !important; }
+    .pipe-col::before { display: none; }
+    .term-body { min-height: 0; font-size: 11.5px; padding: 16px; }
+    .metrics { grid-template-columns: 1fr; }
+    .metric.wide { grid-column: auto; }
+    .project { padding: 24px; }
+    .hero-cta .btn { flex: 1; justify-content: center; }
+    .btn-cv-label { display: none; }
+    .brand > span:last-child { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal, .term-line { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+  @media print {
+    .nav, .bg-grid, .term, .toast { display: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
 </style>
 </head>
 <body>
-<header class="masthead wrap">
-  <p class="eyebrow">Data Analyst &middot; MIS &middot; Hyderabad, India</p>
-  <h1>Uday Kumar Vadicharla</h1>
-  <p class="role">I build the reporting backbone for e-commerce — the pipelines, controls and dashboards behind the numbers a business decides on.</p>
-  <div class="contact-bar">
-    <span class="chip"><span id="v-email">udaykumarvadicharla@gmail.com</span><button class="copy" data-target="v-email">Copy</button></span>
-    <span class="chip"><span id="v-phone">+91 85238 97144</span><button class="copy" data-target="v-phone">Copy</button></span>
-    <a class="chip" href="https://www.linkedin.com/in/udaykumarvadicharla"><span>LinkedIn</span></a>
-    <a class="chip" href="https://github.com/Udaykumar2662"><span>GitHub</span></a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m0 0-5-5m5 5 5-5M4 21h16"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-repo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h6M12 9v6"/><rect x="3" y="3" width="18" height="18" rx="4"/></symbol>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Uday Kumar Vadicharla — home">
+      <span class="brand-mark">UK</span>
+      <span>Uday Kumar Vadicharla</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm" href="Uday-Kumar-Vadicharla-Resume.pdf" download>
+        <svg><use href="#i-down"/></svg><span class="btn-cv-label">Résumé</span>
+      </a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
-<main>
+<main id="main">
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="status reveal"><span class="pulse"></span>Open to Data Analyst &amp; MIS roles</div>
+        <h1 class="reveal d1">Uday Kumar<br><em>Vadicharla</em></h1>
+        <p class="hero-role reveal d2"><span>Data Analyst</span><span>MIS</span><span>BI &amp; Reporting Automation</span></p>
+        <p class="lede reveal d2">I build the <strong>reporting backbone for e-commerce</strong> — the pipelines, controls and dashboards behind the numbers a business decides on.</p>
+        <div class="hero-cta reveal d3">
+          <a class="btn btn-primary" href="#work">See selected work <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="mailto:udaykumarvadicharla@gmail.com"><svg><use href="#i-mail"/></svg> Get in touch</a>
+        </div>
+        <div class="hero-meta reveal d4">
+          <a href="#contact"><svg><use href="#i-pin"/></svg>Bengaluru · Open to Hyderabad</a>
+          <a href="https://www.linkedin.com/in/udaykumarvadicharla" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg>LinkedIn</a>
+          <a href="https://github.com/Udaykumar2662" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
+        </div>
+      </div>
 
-  <section class="wrap">
-    <div class="row">
-      <div class="label">Profile</div>
-      <div class="body">
-        <p class="lede">Eleven years in MIS and analytics, the last two and a half at TMRW House of Brands, where I own the reporting ecosystem behind the Urbano Fashion label across every marketplace it sells on.</p>
-        <p class="lede">I replaced a hand-run Power&nbsp;Query consolidation with a configuration-driven Python estate: twenty-one engines across five stages that ingest fifteen-plus marketplace feeds, resolve them against one SKU and channel master, validate themselves end to end, and publish the dashboards and month-close reports leadership reads. Business rules live in control sheets, not in code — so the people who own a rule can change it without me.</p>
+      <div class="reveal d2">
+        <div class="term" role="img" aria-label="Illustration: a monthly refresh runs all five automation stages, passes 120+ validation checks and publishes one consistent set of numbers.">
+          <div class="term-bar"><i></i><i></i><i></i><b>monthly-refresh — one trigger</b></div>
+          <div class="term-body" id="termBody">
+            <div class="term-line"><span class="t-acc">▶</span><span class="t-w">trigger</span><span class="t-dim">monthly refresh · 15+ channels</span></div>
+            <div class="term-line"><span class="t-dim">[1/5]</span><span>Sales Automation</span><span class="dots"></span><span class="t-ok">✓</span></div>
+            <div class="term-line"><span class="t-dim">[2/5]</span><span>Inventory Automation</span><span class="dots"></span><span class="t-ok">✓</span></div>
+            <div class="term-line"><span class="t-dim">[3/5]</span><span>GRN &amp; Open PO</span><span class="dots"></span><span class="t-ok">✓</span></div>
+            <div class="term-line"><span class="t-dim">[4/5]</span><span>Consolidation &amp; Dashboards</span><span class="dots"></span><span class="t-ok">✓</span></div>
+            <div class="term-line"><span class="t-dim">[5/5]</span><span>Ads Automation</span><span class="dots"></span><span class="t-ok">✓</span></div>
+            <div class="term-line"><span class="t-warm">◆</span><span>validation gate</span><span class="dots"></span><span class="t-ok">120+ checks passed</span></div>
+            <div class="term-line"><span class="t-warm">◆</span><span>inventory tie-out</span><span class="dots"></span><span class="t-w">142,495 / 142,495</span></div>
+            <div class="term-line"><span class="t-acc">→</span><span class="t-w">published</span><span class="t-dim">one set of numbers, everywhere</span><span class="cursor"></span></div>
+            <div class="term-foot">
+              <div><b>21</b>engines</div>
+              <div><b>5</b>stages</div>
+              <div><b>0</b>manual steps</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </section>
 
-  <section class="wrap">
-    <div class="row">
-      <div class="label">At a glance</div>
-      <div class="body">
+    <div class="kpis reveal" aria-label="At a glance">
+      <div class="kpi"><div class="kpi-num"><span data-count="11">11</span><sup>+</sup></div><div class="kpi-label">years in MIS &amp; analytics</div></div>
+      <div class="kpi"><div class="kpi-num"><span data-count="21">21</span></div><div class="kpi-label">automation engines in production</div></div>
+      <div class="kpi"><div class="kpi-num"><span data-count="15">15</span><sup>+</sup></div><div class="kpi-label">marketplace channels consolidated</div></div>
+      <div class="kpi"><div class="kpi-num"><span data-count="120">120</span><sup>+</sup></div><div class="kpi-label">automated validation checks</div></div>
+      <div class="kpi"><div class="kpi-num"><span data-count="20">20</span><sup>+</sup></div><div class="kpi-label">hours saved every week</div></div>
+      <div class="kpi"><div class="kpi-num"><span data-count="50">50</span><sup>%</sup></div><div class="kpi-label">faster reporting with new dashboards</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow reveal"><span>01</span>Profile</div>
+      <div>
+        <h2 class="reveal">One consistent set of numbers, <em>across every report.</em></h2>
+      </div>
+    </div>
+    <div class="about-grid indent">
+      <div class="about-text reveal">
+        <p>I'm a Data Analyst and MIS professional with 11+ years across e-commerce and FMCG analytics. Today I own the reporting and automation ecosystem for a multi-marketplace fashion brand at TMRW House of Brands (Urbano Fashion), covering sales, inventory, purchase, advertising and consolidated management reporting.</p>
+        <p>I replaced a hand-run Power Query consolidation with a configuration-driven Python estate of <b>21 engines across five stages</b>. A whole month now refreshes from a single trigger and checks itself before anything is published.</p>
+        <p>I pair strong Power BI, DAX, Power Query and advanced Excel with rigorous validation, reconciliation to source and an automated month-end close. The aim is always the same: numbers that leadership can trust without asking where they came from.</p>
+        <div class="channels" aria-label="Marketplace channels">
+          <span class="chip solid">15+ channels</span>
+          <span class="chip">Amazon</span><span class="chip">Myntra</span><span class="chip">Flipkart</span><span class="chip">Nykaa</span><span class="chip">AJIO</span><span class="chip">Zepto</span><span class="chip">D2C website</span>
+        </div>
+      </div>
+      <dl class="card facts reveal d2">
+        <div class="fact"><dt>Currently</dt><dd>Data Analyst | MIS</dd></div>
+        <div class="fact"><dt>Company</dt><dd>TMRW House of Brands</dd></div>
+        <div class="fact"><dt>Domain</dt><dd>E-commerce · FMCG</dd></div>
+        <div class="fact"><dt>Based in</dt><dd>Bengaluru, India</dd></div>
+        <div class="fact"><dt>Open to</dt><dd>Bengaluru · Hyderabad</dd></div>
+        <div class="fact"><dt>Core stack</dt><dd>Python · Power BI · SQL · Excel</dd></div>
+        <div class="fact"><dt>Languages</dt><dd>Telugu · English · Hindi</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ECOSYSTEM ============ -->
+<section class="block" id="ecosystem">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow reveal"><span>02</span>The ecosystem</div>
+      <div>
+        <h2 class="reveal">Five stages. <em>One trigger.</em></h2>
+        <p class="sec-intro reveal">The analytics estate I designed and run in production. Business rules live in editable control sheets, not code, and nothing reaches a dashboard until it reconciles to its source.</p>
+      </div>
+    </div>
+
+    <div class="pipe reveal" id="pipe">
+      <div class="trigger"><svg><use href="#i-bolt"/></svg>one-click input → output</div>
+      <div class="pipe-grid">
+        <div class="pipe-col">
+          <h4>Sources</h4>
+          <div class="node src"><span class="n">↓</span><div>Seller panels<small>Amazon, Flipkart, Myntra, Nykaa, AJIO, Zepto</small></div></div>
+          <div class="node src"><span class="n">↓</span><div>Uniware WMS<small>stock &amp; facility data</small></div></div>
+          <div class="node src"><span class="n">↓</span><div>Ad platforms<small>Meta, Google Ads, Amazon Ads</small></div></div>
+          <div class="node src"><span class="n">↓</span><div>Control sheets<small>SKU, channel, bucket rules</small></div></div>
+        </div>
+        <div class="pipe-col">
+          <h4>21 engines · 5 stages</h4>
+          <div class="node"><span class="n">01</span><div>Sales Automation<small>channel sales, run-rate, achievement vs target</small></div></div>
+          <div class="node"><span class="n">02</span><div>Inventory Automation<small>bucketed stock across SKU × facility</small></div></div>
+          <div class="node"><span class="n">03</span><div>GRN &amp; Open PO Automation<small>purchase, inward and open orders</small></div></div>
+          <div class="node"><span class="n">04</span><div>Consolidation &amp; Dashboards<small>management pack, Power BI &amp; HTML</small></div></div>
+          <div class="node"><span class="n">05</span><div>Ads Automation<small>ROAS, ROI, CTR, CPC to SKU level</small></div></div>
+        </div>
+        <div class="pipe-col">
+          <h4>Controls</h4>
+          <div class="node gate"><span class="n"><svg width="13" height="13"><use href="#i-lock"/></svg></span><div>Validation gate<small>120+ checks; halts on a discrepancy</small></div></div>
+          <div class="node gate"><span class="n">=</span><div>Tie-out<small>cross-grid reconciliation before publish</small></div></div>
+          <div class="node gate"><span class="n">!</span><div>Exception report<small>unmapped records surfaced, not hidden</small></div></div>
+        </div>
+        <div class="pipe-col">
+          <h4>Outputs</h4>
+          <div class="node out"><span class="n">◼</span><div>Leadership pack<small>rolling-window metrics</small></div></div>
+          <div class="node out"><span class="n">◼</span><div>Dashboards<small>date, week &amp; channel drill-downs</small></div></div>
+          <div class="node out"><span class="n">◼</span><div>Month-end close<small>immutable monthly captures</small></div></div>
+        </div>
+      </div>
+      <div class="pipe-foot">
+        <span><b>1</b> trigger refreshes a full month</span>
+        <span><b>2</b> reporting months worked in parallel</span>
+        <span><b>0</b> rule changes that need a developer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="block" id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow reveal"><span>03</span>Experience</div>
+      <div><h2 class="reveal">Eleven years of <em>making numbers dependable.</em></h2></div>
+    </div>
+
+    <div class="timeline">
+      <article class="job reveal">
+        <div class="job-when">May 2024 — Present<br><span class="now"><i></i>Current role</span></div>
+        <div>
+          <h3>Data Analyst | MIS</h3>
+          <p class="org"><b>TMRW House of Brands (Urbano Fashion)</b> · Bengaluru, Karnataka</p>
+          <div class="impact">
+            <div><b>15+</b>channels owned</div>
+            <div><b>21</b>Python engines</div>
+            <div><b>120+</b>auto checks</div>
+            <div><b>−50%</b>reporting time</div>
+            <div><b>+10%</b>YoY ad performance</div>
+            <div><b>20+ h</b>saved per week</div>
+          </div>
+          <ul class="bullets">
+            <li>Own end-to-end reporting across <b>15+ marketplace channels</b> including Amazon, Myntra, Flipkart, Nykaa, AJIO, Zepto and the D2C website, spanning sales, inventory, purchase, advertising and consolidated management reporting.</li>
+            <li>Designed and built a <b>Python automation estate of 21 engines across 5 stages</b>, replacing manual Power Query consolidation with a one-click input-to-output chain that refreshes an entire month from a single trigger.</li>
+            <li>Implemented a <b>validation framework of 120+ automated checks</b> that reconciles every published figure against its source system and halts the run on a discrepancy rather than publishing an incorrect number.</li>
+            <li>Developed interactive <b>Power BI and HTML dashboards</b> with date, week and channel filters, run-rate trending, achievement versus target and marketplace drill-downs, improving reporting speed by <b>50%</b>.</li>
+          </ul>
+          <ul class="bullets extra" id="more1">
+            <li>Moved business logic out of code into <b>configuration-controlled master sheets</b> covering SKU, channel, inventory bucket and dashboard field definitions, enabling rule changes without development effort.</li>
+            <li>Engineered an <b>automated month-end close</b> with immutable monthly data captures, status tracking and a controlled restatement path, so two reporting months can be worked in parallel without contamination.</li>
+            <li>Integrated <b>Meta, Google Ads and Amazon advertising</b> data to SKU level to track ROAS, ROI, CTR and CPC against channel margin, contributing to a <b>10% year-on-year</b> improvement in ad performance.</li>
+            <li>Automated recurring reports and seller-panel downloads with <b>Python, Playwright and VBA</b>, saving 20+ hours per week and eliminating a recurring class of manual date and SKU mapping errors.</li>
+            <li>Partner with Sales, Marketing, Category and Operations teams to turn reporting requirements into validated, documented and repeatable analytics outputs.</li>
+          </ul>
+          <button class="more-toggle" aria-expanded="false" aria-controls="more1" data-more>Show 5 more <svg><use href="#i-chev"/></svg></button>
+        </div>
+      </article>
+
+      <article class="job reveal">
+        <div class="job-when">Aug 2015 — Feb 2024<br><span class="t-dim" style="color:var(--faint)">8 years 7 months</span></div>
+        <div>
+          <h3>Senior Sales MIS Executive</h3>
+          <p class="org"><b>Sneha Farms Pvt Ltd</b> · Hyderabad, Telangana</p>
+          <div class="impact">
+            <div><b>6</b>analysts led</div>
+            <div><b>40+</b>retail outlets</div>
+            <div><b>50+</b>vehicle fleet</div>
+          </div>
+          <ul class="bullets">
+            <li><b>Led a team of 6 MIS analysts</b> through data collection, cleaning, analysis and publication of daily and monthly operational reporting.</li>
+            <li>Processed large sales, stock and logistics datasets with <b>Power Query and advanced Excel</b>, converting them into KPI dashboards for sales, payroll and store performance.</li>
+            <li>Managed <b>stock allocation and replenishment across 40+ retail outlets</b>, maintaining availability and inventory accuracy under daily review.</li>
+          </ul>
+          <ul class="bullets extra" id="more2">
+            <li>Created and controlled purchase orders, material requests and ledger reporting in <b>Focus ERP</b>.</li>
+            <li>Handled invoice processing and tax bill entries with full <b>GST compliance in Tally</b>.</li>
+            <li>Monitored a <b>50+ vehicle logistics fleet</b> via GPS and distance records to support route optimisation and operational cost tracking.</li>
+            <li>Standardised recurring reports into reusable templates, reducing preparation time and making month-on-month comparison reliable.</li>
+          </ul>
+          <button class="more-toggle" aria-expanded="false" aria-controls="more2" data-more>Show 4 more <svg><use href="#i-chev"/></svg></button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow reveal"><span>04</span>Selected work</div>
+      <div>
+        <h2 class="reveal">Systems built to <em>fail loudly</em>, never quietly.</h2>
+        <p class="sec-intro reveal">Production work from the reporting estate, plus open-source projects rebuilt on synthetic data so anyone can clone and run them.</p>
+      </div>
+    </div>
+
+    <div class="projects">
+      <article class="card project feature reveal">
+        <div style="display:flex;flex-direction:column">
+          <div class="p-top"><span class="p-idx">PROJECT 01</span><span class="p-tag">FLAGSHIP</span></div>
+          <h3>Configuration-Driven E-commerce Analytics Ecosystem</h3>
+          <p class="stack">Python · pandas · Parquet · Excel automation</p>
+          <p class="desc">21 engines that share one house style, one master mapping and one validation standard, so onboarding a new marketplace is an extension rather than a rebuild.</p>
+          <ul class="bullets">
+            <li><b>Two-layer SKU resolution</b>: portal identifier to master SKU, with a portal-SKU fallback and a named exception report that surfaces unmatched records instead of hardcoding them away.</li>
+            <li>A <b>streaming spreadsheet reader</b> built on the Python standard-library pull parser, caching to a compact columnar file.</li>
+            <li>A <b>pre-flight mapping checker</b> that applies each engine's own control rules before the run starts.</li>
+          </ul>
+          <div class="p-links">
+            <a class="p-link" href="https://github.com/Udaykumar2662/ecom-analytics-pipeline" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Open-source version<svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
         <div class="metrics">
-          <div class="metric"><b>11+</b><span>years in MIS &amp; analytics</span></div>
-          <div class="metric"><b>21</b><span>automation engines in production</span></div>
-          <div class="metric"><b>15+</b><span>marketplace channels consolidated</span></div>
-          <div class="metric"><b>120+</b><span>automated validation checks</span></div>
+          <div class="metric"><b>290<small style="font-size:.5em"> MB</small></b><span>sheet that standard libraries couldn't open, now read in <b>under 90 s</b></span></div>
+          <div class="metric"><b>~20<small style="font-size:.5em"> s</small></b><span>to scan a 455 MB daily data dump before every run</span></div>
+          <div class="metric wide">
+            <b>1,736 <span class="arrow">→</span> 176</b>
+            <span>reported exceptions narrowed to the genuine ones, a 90% reduction in noise</span>
+            <div class="bar"><i data-w="10.1"></i></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card project reveal">
+        <div class="p-top"><span class="p-idx">PROJECT 02</span><span class="p-tag">AUTOMATION</span></div>
+        <h3>Seller-Panel Report Downloader</h3>
+        <p class="stack">Playwright · JSON configuration · automated tests</p>
+        <p class="desc">Retrieves daily reports from Amazon, Flipkart, Myntra and other seller panels. Every navigation step is declared in JSON, so a panel redesign means a config edit, not a code change.</p>
+        <ul class="bullets">
+          <li>Persistent per-panel sessions and queue-then-download handling.</li>
+          <li><b>SHA-256 de-duplication</b>, run manifests and per-failure diagnostics.</li>
+          <li>Verified by <b>44 automated tests</b> against a local mock seller panel.</li>
+        </ul>
+        <div class="p-links"><span class="p-note"><svg><use href="#i-lock"/></svg>Internal production tool</span></div>
+      </article>
+
+      <article class="card project reveal d1">
+        <div class="p-top"><span class="p-idx">PROJECT 03</span><span class="p-tag">LEADERSHIP BI</span></div>
+        <h3>Management &amp; Leadership Reporting Layer</h3>
+        <p class="stack">Rolling metrics · tie-out validation · dashboards</p>
+        <p class="desc">A rolling-window metrics extract at style × date × channel, SKU × facility and SKU × date grain that feeds the leadership review pack directly.</p>
+        <ul class="bullets">
+          <li>Cross-grid <b>tie-out checks</b> withhold any view that can't reconcile, so leadership never sees two conflicting sets of numbers.</li>
+          <li>Recovered rows earlier logic silently dropped to close the final inventory join gap.</li>
+        </ul>
+        <div class="metric" style="margin-top:20px">
+          <b>142,495 / 142,495</b><span>inventory units accounted for, a 100% reconciliation</span>
+          <div class="bar"><i data-w="100"></i></div>
+        </div>
+        <div class="p-links">
+          <a class="p-link" href="https://github.com/Udaykumar2662/marketplace-reporting-dashboard" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Related open-source dashboard<svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+    </div>
+
+    <div style="margin-top:56px" class="reveal">
+      <p class="label-sm" style="margin:0 0 4px">In the open · MIT licensed · synthetic data</p>
+    </div>
+    <div class="repos">
+      <a class="card repo reveal" href="https://github.com/Udaykumar2662/ecom-analytics-pipeline" target="_blank" rel="noopener">
+        <span class="repo-name"><svg><use href="#i-repo"/></svg>ecom-analytics-pipeline</span>
+        <p>Configuration-driven pipeline for multi-marketplace reporting: layered identifier resolution, a validation gate that blocks publishing and a reproducible month-end close. 44 tests; runs from a clean clone in two commands.</p>
+        <span class="repo-meta"><span><i class="lang-dot"></i>Python</span><span>MIT</span><span>44 tests</span></span>
+      </a>
+      <a class="card repo reveal d1" href="https://github.com/Udaykumar2662/marketplace-reporting-dashboard" target="_blank" rel="noopener">
+        <span class="repo-name"><svg><use href="#i-repo"/></svg>marketplace-reporting-dashboard</span>
+        <p>Turns a daily marketplace sales feed into a self-contained HTML reporting pack, and refuses to write the page if its own grids disagree.</p>
+        <span class="repo-meta"><span><i class="lang-dot"></i>Python</span><span>MIT</span><span>18 tests</span></span>
+      </a>
+      <a class="card repo reveal d2" href="https://github.com/Udaykumar2662/DropBox_Link" target="_blank" rel="noopener">
+        <span class="repo-name"><svg><use href="#i-repo"/></svg>DropBox_Link</span>
+        <p>A Streamlit tool that walks a Dropbox folder tree, creates a shareable link for each matching file and exports them to Excel, with cursor pagination and link reuse.</p>
+        <span class="repo-meta"><span><i class="lang-dot"></i>Python</span><span>MIT</span><span>Streamlit</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRINCIPLES ============ -->
+<section class="block" id="principles">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow reveal"><span>05</span>How I work</div>
+      <div><h2 class="reveal">Five rules behind <em>every number I ship.</em></h2></div>
+    </div>
+    <div class="principles reveal">
+      <div class="principle"><span class="pn">01</span><h4>One set of values everywhere</h4><p>A figure means the same thing in every grid, report and dashboard the business reads.</p></div>
+      <div class="principle"><span class="pn">02</span><h4>Configuration, not code</h4><p>Business rules live in an editable control sheet, so the business can change them without a developer.</p></div>
+      <div class="principle"><span class="pn">03</span><h4>Reconcile before you publish</h4><p>Every output ties out against its source and the process it replaces before anyone sees it.</p></div>
+      <div class="principle"><span class="pn">04</span><h4>Make failure loud</h4><p>Unmapped records get their own bucket and an exception list. Nothing is quietly dropped.</p></div>
+      <div class="principle"><span class="pn">05</span><h4>Preview, agree, rebuild once</h4><p>Layout changes are shown and signed off first, then built a single time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="block" id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow reveal"><span>06</span>Toolkit</div>
+      <div><h2 class="reveal">The stack, <em>and the domain knowledge</em> that makes it useful.</h2></div>
+    </div>
+    <div class="skills">
+      <div class="card skill-group reveal">
+        <h4><span class="ic"><svg><use href="#i-chart"/></svg></span>Business Intelligence</h4>
+        <div class="chips"><span class="chip">Power BI Desktop</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Power Pivot</span><span class="chip">Tableau</span><span class="chip">Interactive HTML dashboards</span></div>
+      </div>
+      <div class="card skill-group reveal d1">
+        <h4><span class="ic"><svg><use href="#i-code"/></svg></span>Programming &amp; Automation</h4>
+        <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">openpyxl</span><span class="chip">Playwright</span><span class="chip">SQL / MySQL</span><span class="chip">VBA &amp; Macros</span><span class="chip">Parquet</span><span class="chip">Batch orchestration</span></div>
+      </div>
+      <div class="card skill-group reveal">
+        <h4><span class="ic"><svg><use href="#i-grid"/></svg></span>Spreadsheets &amp; Productivity</h4>
+        <div class="chips"><span class="chip">Advanced Excel 365</span><span class="chip">Google Sheets</span><span class="chip">Power Automate</span><span class="chip">Microsoft Office Suite</span></div>
+      </div>
+      <div class="card skill-group reveal d1">
+        <h4><span class="ic"><svg><use href="#i-db"/></svg></span>Systems &amp; Platforms</h4>
+        <div class="chips"><span class="chip">Uniware WMS</span><span class="chip">Focus ERP</span><span class="chip">Tally</span><span class="chip">Amazon</span><span class="chip">Flipkart</span><span class="chip">Myntra</span><span class="chip">Nykaa</span><span class="chip">AJIO</span><span class="chip">Zepto</span></div>
+      </div>
+    </div>
+    <div class="card competencies reveal">
+      <div><h5>Analytics &amp; BI</h5><ul><li>Data analysis</li><li>Dashboard development</li><li>KPI tracking</li><li>Forecasting</li><li>Reporting automation</li></ul></div>
+      <div><h5>Data engineering</h5><ul><li>ETL &amp; data modelling</li><li>Cleaning &amp; validation</li><li>Data governance</li><li>Master data management</li><li>Process automation</li></ul></div>
+      <div><h5>Business domains</h5><ul><li>Marketplace analytics</li><li>Sales operations MIS</li><li>Inventory &amp; replenishment</li><li>Purchase &amp; GRN</li><li>Ads analytics · Month-end close</li></ul></div>
+      <div><h5>Ways of working</h5><ul><li>Cross-functional collaboration</li><li>Stakeholder reporting</li><li>Requirement gathering</li><li>Documentation &amp; SOPs</li><li>Team leadership</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREDENTIALS ============ -->
+<section class="block" id="credentials">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow reveal"><span>07</span>Credentials</div>
+      <div><h2 class="reveal">Education &amp; <em>certifications.</em></h2></div>
+    </div>
+    <div class="creds">
+      <div class="card cred reveal">
+        <span class="label-sm">Education</span>
+        <h4>Diploma in Computer Science Engineering</h4>
+        <p>Government Polytechnic, Warangal</p>
+        <span class="yr">2011 — 2014 · D.C.S.E</span>
+      </div>
+      <div class="card cred reveal d1">
+        <span class="label-sm">Certifications</span>
+        <ul class="cred-list">
+          <li><span class="l"><span class="ck"><svg><use href="#i-check"/></svg></span>Microsoft Power BI</span></li>
+          <li><span class="l"><span class="ck"><svg><use href="#i-check"/></svg></span>Microsoft Excel</span></li>
+          <li><span class="l"><span class="ck"><svg><use href="#i-check"/></svg></span>Microsoft PowerPoint</span></li>
+        </ul>
+      </div>
+      <div class="card cred reveal d2">
+        <span class="label-sm">Languages</span>
+        <ul class="cred-list">
+          <li><span class="l">Telugu</span><span class="l"><span>Native</span><span class="lang-bar"><i style="width:100%"></i></span></span></li>
+          <li><span class="l">English</span><span class="l"><span>Proficient</span><span class="lang-bar"><i style="width:85%"></i></span></span></li>
+          <li><span class="l">Hindi</span><span class="l"><span>Advanced</span><span class="lang-bar"><i style="width:75%"></i></span></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div class="contact-grid">
+        <div>
+          <div class="eyebrow">Let's talk</div>
+          <h2>Need numbers your team <em>can trust?</em></h2>
+          <p>I'm open to Data Analyst and MIS roles in Bengaluru or Hyderabad. If you're building reporting that has to be right the first time, I'd love to hear about it.</p>
+        </div>
+        <div class="contact-links">
+          <div class="c-row">
+            <span class="ci"><svg><use href="#i-mail"/></svg></span>
+            <a class="ct" href="mailto:udaykumarvadicharla@gmail.com" style="text-decoration:none;color:inherit"><small>Email</small><span>udaykumarvadicharla@gmail.com</span></a>
+            <button class="copy" data-copy="udaykumarvadicharla@gmail.com" aria-label="Copy email address">Copy</button>
+          </div>
+          <div class="c-row">
+            <span class="ci"><svg><use href="#i-phone"/></svg></span>
+            <a class="ct" href="tel:+918523897144" style="text-decoration:none;color:inherit"><small>Phone</small><span>+91 85238 97144</span></a>
+            <button class="copy" data-copy="+91 8523897144" aria-label="Copy phone number">Copy</button>
+          </div>
+          <a class="c-row" href="https://www.linkedin.com/in/udaykumarvadicharla" target="_blank" rel="noopener">
+            <span class="ci"><svg><use href="#i-in"/></svg></span>
+            <span class="ct"><small>LinkedIn</small><span>in/udaykumarvadicharla</span></span>
+            <svg class="c-arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="c-row" href="https://github.com/Udaykumar2662" target="_blank" rel="noopener">
+            <span class="ci"><svg><use href="#i-gh"/></svg></span>
+            <span class="ct"><small>GitHub</small><span>Udaykumar2662</span></span>
+            <svg class="c-arrow"><use href="#i-arrow"/></svg>
+          </a>
         </div>
       </div>
     </div>
-  </section>
-
-  <section class="wrap">
-    <div class="row">
-      <div class="label">The ecosystem</div>
-      <div class="body">
-        <p class="lede">Five stages, run in order from a single trigger. Each one publishes a feed the next stage consumes, so a month refreshes end to end without a manual step in the middle.</p>
-        <div class="stages">
-          <article class="stage">
-            <div class="stage-n">01</div>
-            <div>
-              <h3>Sales Automation</h3>
-              <p>Ingests seller-panel dumps and warehouse order feeds from every channel, resolves them through a two-layer SKU map, and publishes daily SKU, channel and achievement-versus-target feeds.</p>
-            </div>
-          </article>
-          <article class="stage">
-            <div class="stage-n">02</div>
-            <div>
-              <h3>Inventory Automation</h3>
-              <p>Reconciles warehouse and marketplace stock into sellable, unsellable and excluded pools, with days-of-cover and ageing at SKU&nbsp;&times;&nbsp;facility grain. Bucket definitions are config, not code.</p>
-            </div>
-          </article>
-          <article class="stage">
-            <div class="stage-n">03</div>
-            <div>
-              <h3>GRN &amp; Open PO Automation</h3>
-              <p>Tracks inward receipts and approved purchase orders against plan, with ageing bands and recall handling fed back into the inventory picture.</p>
-            </div>
-          </article>
-          <article class="stage">
-            <div class="stage-n">04</div>
-            <div>
-              <h3>Consolidation &amp; Dashboards</h3>
-              <p>Stacks every channel into one master, then publishes the interactive dashboard and the rolling metrics dump that the leadership review runs on.</p>
-            </div>
-          </article>
-          <article class="stage">
-            <div class="stage-n">05</div>
-            <div>
-              <h3>Ads Automation</h3>
-              <p>Brings campaign spend, clicks and attributed revenue down to SKU grain, so ROAS and ROI sit beside channel margin instead of in a separate workbook.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <div class="row">
-      <div class="label">Experience</div>
-      <div class="body">
-
-        <article class="job">
-          <div class="job-head">
-            <h3>Data Analyst &mdash; MIS</h3>
-            <span class="when">May 2024 &ndash; Present</span>
-          </div>
-          <p class="org">TMRW House of Brands (Urbano Fashion) &middot; Bengaluru</p>
-          <ul class="points">
-            <li>Own reporting across fifteen-plus marketplace channels — Amazon, Myntra, Flipkart, Nykaa, AJIO, Zepto and the D2C website — spanning sales, inventory, purchase, advertising and consolidated management reporting.</li>
-            <li>Designed and built a Python automation estate of twenty-one engines across five stages, replacing manual Power&nbsp;Query consolidation with a one-click input-to-output chain that refreshes a whole month on one trigger.</li>
-            <li>Moved business logic out of code into control sheets — SKU, channel, bucket and field definitions — so rules change without a release, and an unrecognised value stops the run rather than silently passing through.</li>
-            <li>Engineered an automated month-close with immutable monthly captures, status tracking and a controlled restatement path, letting two months be worked in parallel without contaminating each other.</li>
-            <li>Embedded a validation framework of 120+ automated checks that reconciles every published figure against its source and fails loudly instead of publishing a wrong number.</li>
-            <li>Built interactive dashboards with date, week and channel filters, run-rate trending, achievement against target and marketplace drill-downs, improving reporting speed by 50%.</li>
-            <li>Integrated Meta, Google Ads and Amazon advertising data to track ROAS, ROI, CTR and CPC against channel margin, improving ad performance 10% year on year.</li>
-            <li>Automated recurring reporting and seller-panel downloads with Python, Playwright and VBA, saving 20+ hours a week and removing a recurring class of manual date and mapping errors.</li>
-          </ul>
-        </article>
-
-        <article class="job">
-          <div class="job-head">
-            <h3>Senior Sales MIS</h3>
-            <span class="when">Aug 2015 &ndash; Feb 2024</span>
-          </div>
-          <p class="org">Sneha Farms Pvt Ltd &middot; Hyderabad, Telangana</p>
-          <ul class="points">
-            <li>Led a team of six MIS analysts through collection, cleaning, analysis and publication of daily and monthly operational reporting.</li>
-            <li>Processed large sales, stock and logistics datasets with Power&nbsp;Query and advanced Excel, turning them into KPI dashboards for sales, payroll and store performance.</li>
-            <li>Managed stock allocation and replenishment across 40+ retail outlets, keeping availability and inventory accuracy under daily review.</li>
-            <li>Created and controlled purchase orders, material requests and ledger reporting in Focus ERP; handled invoicing and tax entries with GST compliance in Tally.</li>
-            <li>Monitored a 50+ vehicle logistics fleet through GPS and distance records for route efficiency and operational cost tracking.</li>
-            <li>Standardised recurring reports into repeatable templates, cutting preparation time and making month-on-month comparison reliable.</li>
-          </ul>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <div class="row">
-      <div class="label">Selected work</div>
-      <div class="body">
-
-        <article class="proj">
-          <h3>Configuration-driven analytics ecosystem</h3>
-          <p class="tag">Python &middot; pandas &middot; Parquet &middot; Excel automation</p>
-          <ul class="points">
-            <li>Twenty-one engines sharing one house style, one master mapping and one validation standard, so a new channel is an extension rather than a rebuild.</li>
-            <li>Two-layer SKU resolution — portal identifier to master SKU, with a portal-SKU fallback — and a named exception report, so unmatched records surface instead of being hardcoded away.</li>
-            <li>Streaming spreadsheet reader built on the standard library's pull parser: a 290&nbsp;MB sheet that conventional libraries could not finish now extracts in under 90 seconds and caches to a compact columnar file.</li>
-            <li>Pre-flight mapping checker that scans a 455&nbsp;MB daily dump in about 20 seconds and applies each engine's own control rules, cutting 1,736 reported exceptions down to the 176 that were real.</li>
-          </ul>
-        </article>
-
-        <article class="proj">
-          <h3>Seller-panel report downloader</h3>
-          <p class="tag">Playwright &middot; JSON-configured &middot; 44 automated tests</p>
-          <ul class="points">
-            <li>Browser automation across Amazon, Flipkart, Myntra and others, with every navigation step declared in JSON — a panel redesign is a config edit, not a code change.</li>
-            <li>Persistent per-panel sessions, queue-then-download handling, SHA-256 de-duplication, run manifests and a screenshot for every failure.</li>
-            <li>Verified against a local mock seller panel reproducing login walls, date forms and delayed report generation.</li>
-          </ul>
-        </article>
-
-        <article class="proj">
-          <h3>Leadership reporting layer</h3>
-          <p class="tag">Rolling metrics &middot; tie-out checks &middot; HTML dashboards</p>
-          <ul class="points">
-            <li>Rolling-window metrics extract at style&nbsp;&times;&nbsp;date&nbsp;&times;&nbsp;channel, SKU&nbsp;&times;&nbsp;facility and SKU&nbsp;&times;&nbsp;date grain, feeding the leadership review pack directly.</li>
-            <li>Every grid tie-checked against the others before a page is written; a view that cannot reconcile is withheld rather than shipped.</li>
-            <li>Closed the last gap in the inventory join by recovering rows that earlier logic had silently dropped — 142,495 of 142,495 units now accounted for.</li>
-          </ul>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <div class="row">
-      <div class="label">How I work</div>
-      <div class="body">
-        <div class="rules">
-          <div class="rule">
-            <b>One set of values, everywhere.</b>
-            <p>A figure on one grid has to equal the same figure on every other grid. When two views disagree I find the basis one of them is using and adopt it, rather than dropping the column that exposed the gap.</p>
-          </div>
-          <div class="rule">
-            <b>Configuration, not code.</b>
-            <p>Anything business-specific belongs in a control sheet its owner can edit. The engine reads it, and stops on a value it does not recognise instead of guessing.</p>
-          </div>
-          <div class="rule">
-            <b>Reconcile before you publish.</b>
-            <p>Nothing is reported as finished until it ties out against the process it replaced. A discrepancy is a logic fix; it is never a number typed in to make the totals agree.</p>
-          </div>
-          <div class="rule">
-            <b>Make failure loud.</b>
-            <p>A silent zero does more damage than a crash. Unmapped records get their own bucket and a named exception list, so a gap is visible the day it appears rather than the day someone questions a total.</p>
-          </div>
-          <div class="rule">
-            <b>Preview, agree, rebuild once.</b>
-            <p>Layout and reporting changes get shown as a picture and signed off before anything is rebuilt across the estate. It costs an hour and saves a week of rework.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <div class="row">
-      <div class="label">Technical skills</div>
-      <div class="body">
-        <dl class="skillset">
-          <div class="skillgrp">
-            <dt>Business intelligence</dt>
-            <dd>Power BI <em>/</em> DAX <em>/</em> Power Query <em>/</em> Power Pivot <em>/</em> Interactive HTML dashboards <em>/</em> Tableau</dd>
-          </div>
-          <div class="skillgrp">
-            <dt>Programming</dt>
-            <dd>Python (pandas, openpyxl, Playwright) <em>/</em> SQL &amp; MySQL <em>/</em> VBA &amp; macros <em>/</em> Parquet <em>/</em> Batch orchestration</dd>
-          </div>
-          <div class="skillgrp">
-            <dt>Spreadsheets &amp; modelling</dt>
-            <dd>Advanced Excel 365 <em>/</em> Google Sheets <em>/</em> Power Automate <em>/</em> ETL &amp; data modelling</dd>
-          </div>
-          <div class="skillgrp">
-            <dt>Analytics domains</dt>
-            <dd>Marketplace sales <em>/</em> Inventory &amp; replenishment <em>/</em> GRN &amp; purchase <em>/</em> Ads performance <em>/</em> Forecasting &amp; targets <em>/</em> Month-end close</dd>
-          </div>
-          <div class="skillgrp">
-            <dt>Systems</dt>
-            <dd>Uniware WMS <em>/</em> Focus ERP <em>/</em> Tally <em>/</em> Amazon, Flipkart, Myntra, Nykaa, AJIO and Zepto seller panels</dd>
-          </div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <div class="row">
-      <div class="label">Education</div>
-      <div class="body">
-        <div class="ed">
-          <div class="ed-item">
-            <div>
-              <b>Diploma in Computer Science Engineering</b>
-              <span class="sub">Government Polytechnic, Warangal</span>
-            </div>
-            <span class="when">2011 &ndash; 2014</span>
-          </div>
-          <div class="ed-item">
-            <div>
-              <b>Secondary School Certificate</b>
-              <span class="sub">Geethanjali High School</span>
-            </div>
-            <span class="when">2010 &ndash; 2011</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <div class="row">
-      <div class="label">Certifications</div>
-      <div class="body">
-        <p style="margin:0">Microsoft Excel <em style="font-style:normal;color:var(--line-strong);padding:0 4px">/</em> Microsoft Power BI <em style="font-style:normal;color:var(--line-strong);padding:0 4px">/</em> Microsoft PowerPoint</p>
-        <p style="margin:14px 0 0;font-family:var(--data);font-size:12.5px;color:var(--faint)">Languages — Telugu (native) &middot; English (proficient) &middot; Hindi (advanced)</p>
-      </div>
-    </div>
-  </section>
-
+  </div>
+</section>
 </main>
 
-<div class="closing wrap">
-  <h2>Open to data analyst and MIS roles</h2>
-  <p>Happy to talk about reporting automation, marketplace analytics, or how to get one set of numbers everyone agrees on.</p>
-  <div class="contact-bar">
-    <span class="chip"><span id="v-email2">udaykumarvadicharla@gmail.com</span><button class="copy" data-target="v-email2">Copy</button></span>
-    <span class="chip"><span id="v-phone2">+91 85238 97144</span><button class="copy" data-target="v-phone2">Copy</button></span>
-    <a class="chip" href="https://www.linkedin.com/in/udaykumarvadicharla"><span>LinkedIn</span></a>
-    <a class="chip" href="https://github.com/Udaykumar2662"><span>GitHub</span></a>
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Uday Kumar Vadicharla · Data Analyst &amp; MIS</span>
+    <span><a href="Uday-Kumar-Vadicharla-Resume.pdf" download>Download résumé</a> · <a href="#top">Back to top ↑</a></span>
   </div>
-</div>
+</footer>
 
-<footer class="wrap">Uday Kumar Vadicharla &middot; Hyderabad, Telangana, India</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-document.querySelectorAll('.copy').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var el = document.getElementById(btn.dataset.target);
-    if (!el) return;
-    var text = el.textContent.trim();
-    var done = function () {
-      btn.textContent = 'Copied';
-      btn.dataset.done = '1';
-      setTimeout(function () { btn.textContent = 'Copy'; btn.dataset.done = ''; }, 1800);
-    };
-    var fallback = function () {
-      var r = document.createRange();
-      r.selectNodeContents(el);
-      var s = window.getSelection();
-      s.removeAllRanges();
-      s.addRange(r);
-      btn.textContent = 'Selected';
-      setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(fallback);
-    } else {
-      fallback();
-    }
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Theme
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', next === 'dark' ? '#0c0e11' : '#f6f4ef');
   });
-});
+
+  // Mobile menu
+  var menuBtn = document.getElementById('menuBtn'), links = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function () {
+    var open = links.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  links.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  });
+
+  // Nav border on scroll
+  var nav = document.getElementById('nav');
+  var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Active section highlight
+  var navAs = Array.prototype.slice.call(links.querySelectorAll('a'));
+  var secObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        navAs.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ['about', 'ecosystem', 'experience', 'work', 'skills', 'contact'].forEach(function (id) {
+    var el = document.getElementById(id); if (el) secObs.observe(el);
+  });
+
+  // Count-up
+  function countUp(el) {
+    var target = +el.getAttribute('data-count');
+    if (reduce) { el.textContent = target; return; }
+    var start = null, dur = 1400;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Reveal + triggers
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var el = en.target;
+      el.classList.add('in');
+      el.querySelectorAll('[data-count]').forEach(countUp);
+      el.querySelectorAll('.bar i').forEach(function (b) { b.style.width = b.getAttribute('data-w') + '%'; });
+      io.unobserve(el);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  // Terminal run-log
+  var lines = document.querySelectorAll('#termBody .term-line');
+  if (reduce) { lines.forEach(function (l) { l.classList.add('on'); }); }
+  else {
+    var i = 0;
+    (function next() {
+      if (i >= lines.length) return;
+      lines[i].classList.add('on');
+      var delay = i === 0 ? 500 : (i >= 6 ? 650 : 380);
+      i++; setTimeout(next, delay);
+    })();
+  }
+
+  // Show more
+  document.querySelectorAll('[data-more]').forEach(function (btn) {
+    var label = btn.childNodes[0].textContent;
+    btn.addEventListener('click', function () {
+      var list = document.getElementById(btn.getAttribute('aria-controls'));
+      var open = list.classList.toggle('show');
+      btn.setAttribute('aria-expanded', open);
+      btn.childNodes[0].textContent = open ? 'Show less ' : label;
+    });
+  });
+
+  // Copy
+  var toast = document.getElementById('toast'), tt;
+  function showToast(msg) {
+    toast.textContent = msg; toast.classList.add('show');
+    clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-copy');
+      var done = function () { b.textContent = 'Copied'; b.classList.add('done'); showToast('Copied ' + v);
+        setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(v).then(done, done); else done();
+    });
+  });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
 </script>
 </body>
 </html>
